@@ -44,16 +44,14 @@ class RH_Resume_Section_Block {
 
 		// Custom fields for the block
 		$args = array(
-			'name'              => 'rh-resume-section',
-			'title'             => 'RH Resume Section',
-			'description'       => 'A custom Timeline List block . ',
-			'render_callback'   => array( $this, 'render_from_block' ),
-			'category'          => 'rh',
-			'icon'              => 'text',
-			'keywords'          => array( 'resume', 'cv' ),
-			'api_version'       => 3,
-			'acf_block_version' => 3,
-			'enqueue_assets'    => function () {
+			'name'            => 'rh-resume-section',
+			'title'           => 'RH Resume Section',
+			'description'     => 'A custom Timeline List block . ',
+			'render_callback' => array( $this, 'render_from_block' ),
+			'category'        => 'rh',
+			'icon'            => 'text',
+			'keywords'        => array( 'resume', 'cv' ),
+			'enqueue_assets'  => function () {
 				wp_enqueue_style( 'rh-resume-section-block' );
 			},
 

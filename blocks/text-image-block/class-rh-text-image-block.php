@@ -44,16 +44,14 @@ class RH_Text_Image_Block {
 
 		// Custom fields for the block
 		$args = array(
-			'name'              => 'rh-text-image',
-			'title'             => 'RH Text / Image',
-			'description'       => 'A custom Text / Image block . ',
-			'render_callback'   => array( $this, 'render_from_block' ),
-			'category'          => 'rh',
-			'icon'              => 'align-left',
-			'keywords'          => array( 'text / image', 'text image' ),
-			'api_version'       => 3,
-			'acf_block_version' => 3,
-			'enqueue_assets'    => function () {
+			'name'            => 'rh-text-image',
+			'title'           => 'RH Text / Image',
+			'description'     => 'A custom Text / Image block . ',
+			'render_callback' => array( $this, 'render_from_block' ),
+			'category'        => 'rh',
+			'icon'            => 'align-left',
+			'keywords'        => array( 'text / image', 'text image' ),
+			'enqueue_assets'  => function () {
 				wp_enqueue_style( 'rh-text-image-block' );
 			},
 

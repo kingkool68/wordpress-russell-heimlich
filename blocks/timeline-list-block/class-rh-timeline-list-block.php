@@ -44,16 +44,14 @@ class RH_Timeline_List_Block {
 
 		// Custom fields for the block
 		$args = array(
-			'name'              => 'rh-timeline-list',
-			'title'             => 'RH Timeline List',
-			'description'       => 'A custom Timeline List block . ',
-			'render_callback'   => array( $this, 'render_from_block' ),
-			'category'          => 'rh',
-			'icon'              => 'list-view',
-			'keywords'          => array( 'timeline', 'list', 'dates' ),
-			'api_version'       => 3,
-			'acf_block_version' => 3,
-			'enqueue_assets'    => function () {
+			'name'            => 'rh-timeline-list',
+			'title'           => 'RH Timeline List',
+			'description'     => 'A custom Timeline List block . ',
+			'render_callback' => array( $this, 'render_from_block' ),
+			'category'        => 'rh',
+			'icon'            => 'list-view',
+			'keywords'        => array( 'timeline', 'list', 'dates' ),
+			'enqueue_assets'  => function () {
 				wp_enqueue_style( 'rh-timeline-list-block' );
 			},
 
