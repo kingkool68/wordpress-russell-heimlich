@@ -16,26 +16,27 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
+      CI: true
       DISABLE_NOTIFIER: true
+    permissions:
+      contents: write
 
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '21.x'
+          node-version: '24'
 
-      - name: Cache dependencies
-        id: cache
-        uses: actions/cache@v4
-        with:
-          path: ./node_modules
-          key: modules-${{ hashFiles('package-lock.json') }}
+      - name: Delete the postinstall script
+        # Otherwise it enters the watch task and never finishes
+        run: npm pkg delete scripts.postinstall
 
       - name: Install dependencies
-        if: steps.cache.outputs.cache-hit != 'true'
-        run: npm ci --ignore-scripts
+        run: npm ci --no-audit --fund=false
 
       - name: Compile CSS
         run: npm run styles
