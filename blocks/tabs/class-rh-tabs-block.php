@@ -59,25 +59,29 @@ class RH_Tabs_Block {
 
 		// Custom fields for the block
 		$args = array(
-			'name'            => 'rh-tab-list',
-			'title'           => 'No HUMANS: RH Tab List',
-			'description'     => 'A group of tabs used to show/hide tab content',
-			'render_callback' => array( $this, 'render_tab_list_from_block' ),
-			'category'        => 'rh',
-			'icon'            => 'warning',
-			'keywords'        => array(),
+			'name'              => 'rh-tab-list',
+			'title'             => 'No HUMANS: RH Tab List',
+			'description'       => 'A group of tabs used to show/hide tab content',
+			'render_callback'   => array( $this, 'render_tab_list_from_block' ),
+			'category'          => 'rh',
+			'icon'              => 'warning',
+			'keywords'          => array(),
+			'api_version'       => 3,
+			'acf_block_version' => 3,
 		);
 		acf_register_block_type( $args );
 
 		$args = array(
-			'name'            => 'rh-tabs',
-			'title'           => 'RH Tabs',
-			'description'     => 'A custom tabs block.',
-			'render_callback' => array( $this, 'render_from_block' ),
-			'category'        => 'rh',
-			'icon'            => 'table-col-after',
-			'keywords'        => array( 'tabs', 'tabbed', 'ui', 'container' ),
-			'supports'        => array(
+			'name'              => 'rh-tabs',
+			'title'             => 'RH Tabs',
+			'description'       => 'A custom tabs block.',
+			'render_callback'   => array( $this, 'render_from_block' ),
+			'category'          => 'rh',
+			'icon'              => 'table-col-after',
+			'keywords'          => array( 'tabs', 'tabbed', 'ui', 'container' ),
+			'api_version'       => 3,
+			'acf_block_version' => 3,
+			'supports'          => array(
 				'jsx' => true,
 			),
 		);

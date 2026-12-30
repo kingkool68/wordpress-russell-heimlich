@@ -44,14 +44,16 @@ class RH_Talk_Teaser_Block {
 
 		// Custom fields for the block
 		$args = array(
-			'name'            => 'rh-talk-teaser',
-			'title'           => 'RH Talk Teaser',
-			'description'     => 'A custom Talk Teaser block . ',
-			'render_callback' => array( $this, 'render_from_block' ),
-			'category'        => 'rh',
-			'icon'            => 'megaphone',
-			'keywords'        => array( 'talk', 'tease' ),
-			'enqueue_assets'  => function () {
+			'name'              => 'rh-talk-teaser',
+			'title'             => 'RH Talk Teaser',
+			'description'       => 'A custom Talk Teaser block . ',
+			'render_callback'   => array( $this, 'render_from_block' ),
+			'category'          => 'rh',
+			'icon'              => 'megaphone',
+			'keywords'          => array( 'talk', 'tease' ),
+			'api_version'       => 3,
+			'acf_block_version' => 3,
+			'enqueue_assets'    => function () {
 				wp_enqueue_style( 'rh-talk-teaser-block' );
 			},
 
