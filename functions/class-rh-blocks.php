@@ -42,6 +42,16 @@ class RH_Blocks {
 		add_filter( 'syntax_highlighting_code_block_styling', '__return_false' );
 		add_filter( 'sprig/roots', array( $this, 'filter_sprig_roots' ) );
 		add_filter( 'acf/prepare_field_group_for_import', array( $this, 'filter_acf_prepare_field_group_for_import' ) );
+		add_filter( 'acf/blocks/default_block_version', array( $this, 'filter_acf_default_block_version' ) );
+	}
+
+	/**
+	 * Default all ACF blocks to version 3
+	 *
+	 * @return int ACF block version
+	 */
+	public function filter_acf_default_block_version() {
+		return 3;
 	}
 
 	/**
