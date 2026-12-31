@@ -3,10 +3,47 @@
 @use "components/_visibility.scss";
 
 @use "components/_general.scss";
+@use "components/_content-grid.scss";
 @use "components/_wysiwyg.scss";
 @use "components/_media.scss";
 @use "components/_svg.scss";
 
 body {
 	background-color: white;
+}
+
+// Mirror the named CSS grid lines inside the Gutenberg block editor
+.editor-styles-wrapper {
+	.edit-post-visual-editor__post-title-wrapper,
+	.is-root-container {
+		display: grid;
+		grid-template-columns:
+			[full-width-start] minmax(var(--padding-inline), 1fr)
+			[breakout-start] minmax(0, var(--breakout-size))
+			[content-start] min(
+				100% - (var(--padding-inline) * 2),
+				var(--content-max-width)
+			)
+			[content-end] minmax(0, var(--breakout-size))
+			[breakout-end] minmax(var(--padding-inline), 1fr)
+			[full-width-end];
+
+		> * {
+			grid-column: content;
+			max-width: none;
+			width: 100%;
+			margin-left: 0;
+			margin-right: 0;
+		}
+
+		> .alignwide,
+		> [data-align="wide"] {
+			grid-column: breakout;
+		}
+
+		> .alignfull,
+		> [data-align="full"] {
+			grid-column: full-width;
+		}
+	}
 }

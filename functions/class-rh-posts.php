@@ -19,6 +19,7 @@ class RH_Posts {
 		if ( null === $instance ) {
 			$instance = new static();
 			$instance->setup_actions();
+			$instance->setup_filters();
 		}
 		return $instance;
 	}
@@ -28,6 +29,72 @@ class RH_Posts {
 	 */
 	public function setup_actions() {
 		add_action( 'rh/the_loop_' . static::$post_type, array( $this, 'action_rh_the_loop' ), 10, 2 );
+	}
+
+	/**
+	 * Hook into WordPress via filters
+	 */
+	public function setup_filters() {
+		add_filter( 'the_content', array( $this, 'filter_the_content_heading_anchors' ), 20 );
+	}
+
+	/**
+	 * Ensure headings (h2-h6) in post content have an id and a clickable anchor link
+	 *
+	 * @param  string $content The post content HTML.
+	 * @return string          Modified post content HTML.
+	 */
+	public function filter_the_content_heading_anchors( $content = '' ) {
+		if ( is_admin() || empty( $content ) || ! is_singular() ) {
+			return $content;
+		}
+
+		$used_ids = array();
+
+		return preg_replace_callback(
+			'/<h([2-6])([^>]*)>(.*?)<\/h\1>/is',
+			function ( $matches ) use ( &$used_ids ) {
+				$level      = $matches[1];
+				$attrs      = $matches[2];
+				$inner_html = $matches[3];
+
+				if ( str_contains( $inner_html, 'heading-anchor' ) ) {
+					return $matches[0];
+				}
+
+				$plain_text = trim( wp_strip_all_tags( $inner_html ) );
+				if ( '' === $plain_text ) {
+					return $matches[0];
+				}
+
+				if ( preg_match( '/\bid=(["\'])([^"\']+)\1/i', $attrs, $id_match ) ) {
+					$slug = $id_match[2];
+				} else {
+					$base_slug = sanitize_title( $plain_text );
+					if ( '' === $base_slug ) {
+						$base_slug = 'section';
+					}
+					$slug  = $base_slug;
+					$count = 2;
+					while ( in_array( $slug, $used_ids, true ) ) {
+						$slug = $base_slug . '-' . $count;
+						++$count;
+					}
+					$attrs .= ' id="' . esc_attr( $slug ) . '"';
+				}
+
+				$used_ids[] = $slug;
+
+				$anchor = sprintf(
+					' <a class="heading-anchor" href="#%1$s" aria-label="%2$s">#</a>',
+					esc_attr( $slug ),
+					esc_attr( sprintf( 'Link to %s', $plain_text ) )
+				);
+
+				return sprintf( '<h%1$s%2$s>%3$s%4$s</h%1$s>', $level, $attrs, $inner_html, $anchor );
+			},
+			$content
+		);
 	}
 
 	/**

@@ -1,35 +1,47 @@
 @use "base/_imports.scss" as *;
 
 .breadcrumbs {
-	padding: rem(16px);
+	padding: 0;
 
 	.breadcrumb-list {
 		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: rem(4px);
+		list-style: none;
 	}
 
 	.breadcrumb {
 		list-style: none;
-		font-size: rem(14px);
-		display: flex;
+		font-size: rem(13px);
+		display: inline-flex;
 		align-items: center;
+		color: $gray-65;
 
 		a {
-			color: $logo-red;
+			color: $gray-65;
+			text-decoration: none;
+
+			&:hover,
+			&:focus {
+				color: $gray-90;
+				text-decoration: underline;
+			}
 
 			&[aria-current] {
-				color: $gray-70;
+				color: $gray-90;
+				font-weight: 500;
 			}
 		}
 	}
 
 	.separator {
-		border-top: rem(1px) solid $gray-10;
-		border-right: rem(1px) solid $gray-10;
+		border-top: rem(1px) solid $gray-30;
+		border-right: rem(1px) solid $gray-30;
 		transform: rotate(45deg);
-
 		display: inline-block;
-		margin: 0 rem(8px);
-		width: 0.6em;
-		height: 0.6em;
+		margin: 0 rem(6px);
+		width: 0.45em;
+		height: 0.45em;
 	}
 }

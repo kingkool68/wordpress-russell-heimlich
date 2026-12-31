@@ -2,22 +2,93 @@
 
 {% block content %}
 
-	<article>
-		<header class="the-header">
-			<h1 class="single-title">{{ the_title }}</h1>
-		</header>
+	<article class="single-post h-entry">
+		<div class="content-grid">
+			{% if breadcrumbs %}
+				<div class="post-breadcrumbs">
+					{{ breadcrumbs }}
+				</div>
+			{% endif %}
 
-		<div class="the-content wysiwyg">
+			<header class="post-header">
+				<h1 class="post-title p-name">{{ the_title }}</h1>
+
+				{% if the_dek %}
+					<p class="post-dek p-summary">{{ the_dek }}</p>
+				{% endif %}
+
+				<div class="post-meta">
+					{% if display_date %}
+						<span>
+							Published <time class="dt-published" datetime="{{ machine_date|esc_attr }}">{{ display_date }}</time>
+						</span>
+					{% endif %}
+					{% if updated_display_date %}
+						<span>
+							&middot; Updated <time class="dt-updated" datetime="{{ updated_machine_date|esc_attr }}">{{ updated_display_date }}</time>
+						</span>
+					{% endif %}
+				</div>
+			</header>
+		</div>
+
+		<div class="the-content wysiwyg content-grid e-content">
 			{{ the_content }}
 		</div>
 
-		<footer class="post-metadata">
-			{% if display_datetime %}
-				<p>
-					Published <time class="date" datetime="{{ machine_date|esc_attr }}">{{ display_datetime }}</time>
-				</p>
-			{% endif %}
-		</footer>
+		<div class="content-grid">
+			<footer class="post-footer">
+				<div class="post-footer__meta">
+					{% if display_datetime %}
+						<p>
+							Published <time datetime="{{ machine_date|esc_attr }}">{{ display_datetime }}</time>
+						</p>
+					{% endif %}
+
+					{% if categories %}
+						<ul class="post-categories" aria-label="Categories">
+							{% for cat in categories %}
+								<li><a href="{{ cat.url|esc_url }}" class="p-category">{{ cat.name }}</a></li>
+							{% endfor %}
+						</ul>
+					{% endif %}
+				</div>
+
+				{% if rss_url %}
+					<a href="{{ rss_url|esc_url }}" class="post-rss-link" title="Subscribe via RSS" aria-label="Subscribe via RSS">
+						{{ rss_icon }}
+						<span class="screen-reader-text">RSS Feed</span>
+					</a>
+				{% endif %}
+			</footer>
+
+			<aside class="author-blurb p-author h-card" aria-label="About the author">
+				<div class="author-blurb__avatar">
+					{{ author_avatar }}
+				</div>
+				<div class="author-blurb__body">
+					<p class="author-blurb__name p-name">{{ author_name|default('Russell Heimlich') }}</p>
+					<p class="author-blurb__bio p-note">
+						{% if author_bio %}
+							{{ author_bio }}
+						{% else %}
+							Author bio placeholder. Update your WordPress user profile bio to populate this blurb.
+						{% endif %}
+					</p>
+				</div>
+			</aside>
+
+			<section class="post-responses" aria-label="Webmentions and Comments">
+				<div class="webmentions-placeholder">
+					<h2 class="webmentions-placeholder__title">Webmentions</h2>
+					<p class="webmentions-placeholder__note">
+						Replies, likes, and reposts from Bluesky and Mastodon will appear here once Webmentions backfeed is wired up.
+					</p>
+				</div>
+
+				{{ comments_section }}
+			</section>
+		</div>
 	</article>
 
 {% endblock %}
