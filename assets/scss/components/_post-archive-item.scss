@@ -1,97 +1,175 @@
 @use "base/_imports.scss" as *;
 
-$_breakpoint: em(1180px);
-
 .post-archive {
-	max-width: rem(1080px);
-	margin: 0 auto;
-	padding: rem(32px) rem(16px) 0;
+	padding: rem(32px) 0 rem(48px);
 
-	display: flex;
-	flex-direction: row-reverse;
-	justify-content: space-between;
-
-	position: relative; // To contain .the-aside
-
-	@media (max-width: $_breakpoint) {
-		flex-direction: column;
+	.archive-breadcrumbs {
+		margin-bottom: rem(20px);
 	}
 
-	.title {
-		@include h1();
+	.archive-header {
+		padding-bottom: rem(24px);
+		margin-bottom: rem(8px);
+		border-bottom: rem(1px) solid $gray-15;
 
-		margin-bottom: rem(24px);
-
-		.the-search-query {
-			color: $logo-red;
+		&__row {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: rem(16px);
 		}
 	}
 
-	.post-archive-items,
+	.archive-title {
+		font-size: rem(36px);
+		font-size: fluid(32px, 44px);
+		line-height: 1.15;
+		font-weight: 700;
+		color: $gray-90;
+		margin: 0;
+	}
+
+	.archive-description {
+		margin-top: rem(12px);
+		font-size: rem(18px);
+		line-height: 1.5;
+		color: $gray-65;
+
+		p:last-child {
+			margin-bottom: 0;
+		}
+	}
+
+	.archive-rss-link {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: rem(32px);
+		height: rem(32px);
+		border: rem(1px) solid $gray-20;
+		border-radius: rem(4px);
+		background-color: $gray-03;
+		color: $gray-70;
+		flex-shrink: 0;
+
+		svg {
+			width: rem(16px);
+			height: rem(16px);
+			fill: currentColor;
+		}
+
+		&:hover,
+		&:focus {
+			background-color: $gray-10;
+			color: $gray-90;
+		}
+	}
+
 	.no-posts-found {
-		flex-basis: rem(870px);
-		min-height: rem(480px);
-
-		@media (max-width: $_breakpoint) {
-			flex-basis: auto;
-			min-height: auto;
-			margin-bottom: rem(32px);
-		}
+		padding: rem(32px) 0;
+		font-size: rem(16px);
+		color: $gray-65;
 	}
 
-	.refine-search {
-		color: $link-blue;
-		text-decoration: underline;
+	.archive-pagination {
+		margin-top: rem(32px);
 	}
 }
 
 .post-archive-item {
-	display: flex;
-	margin-bottom: rem(32px);
+	padding: rem(28px) 0;
+	border-bottom: rem(1px) solid $gray-15;
 
-	@media (max-width: em(780px)) {
-		display: block;
-	}
+	&.has-thumbnail {
+		display: grid;
+		grid-template-columns: rem(200px) 1fr;
+		gap: rem(24px);
+		align-items: start;
 
-	> * {
-		flex-basis: 50%;
-	}
-
-	.media {
-		margin-right: rem(64px);
-		margin-bottom: rem(16px);
-
-		@media (max-width: em(780px)) {
-			margin-right: 0;
+		@media (max-width: em(640px)) {
+			grid-template-columns: 1fr;
+			gap: rem(16px);
 		}
 	}
 
-	.the-title {
-		@include h3();
+	&__media {
+		a {
+			display: block;
+		}
 
+		img {
+			display: block;
+			width: 100%;
+			height: auto;
+			aspect-ratio: 16 / 10;
+			object-fit: cover;
+			border: rem(1px) solid $gray-15;
+			border-radius: rem(4px);
+			background-color: $gray-03;
+		}
+	}
+
+	&__title {
+		font-size: rem(24px);
+		line-height: 1.25;
+		font-weight: 700;
+		color: $gray-90;
 		margin-bottom: rem(8px);
-	}
-
-	.the-meta {
-		margin-bottom: rem(20px);
-	}
-
-	.date-categories {
-		font-size: rem(12px);
-		color: $gray-70;
 
 		a {
-			color: $logo-red;
+			color: inherit;
+			text-decoration: none;
+
+			&:hover,
+			&:focus {
+				text-decoration: underline;
+				text-underline-offset: 0.15em;
+			}
 		}
 	}
 
-	.the-date {
-		font-weight: 600;
+	&__meta {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: rem(6px) rem(10px);
+		font-size: rem(13px);
+		color: $gray-65;
+		margin-bottom: rem(10px);
 	}
 
-	.the-excerpt {
-		color: $gray-70;
+	&__date {
+		font-weight: 500;
+	}
+
+	&__categories {
+		display: inline-flex;
+		flex-wrap: wrap;
+		gap: rem(6px);
+		list-style: none;
+
+		a {
+			display: inline-block;
+			padding: rem(1px) rem(7px);
+			border: rem(1px) solid $gray-20;
+			border-radius: rem(3px);
+			background-color: $gray-03;
+			color: $gray-70;
+			text-decoration: none;
+			font-size: rem(12px);
+
+			&:hover,
+			&:focus {
+				background-color: $gray-10;
+				color: $gray-90;
+			}
+		}
+	}
+
+	&__excerpt {
 		font-size: rem(16px);
-		line-height: 1.575;
+		line-height: 1.6;
+		color: $gray-65;
+		margin: 0;
 	}
 }

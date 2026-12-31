@@ -2,12 +2,45 @@
 
 {% block content %}
 
-	{% if archive_items %}
-		<section class="post-archive-items">
-			{{ archive_items }}
-		</section>
-	{% endif %}
+	<section class="post-archive">
+		<div class="content-grid">
+			{% if breadcrumbs %}
+				<div class="archive-breadcrumbs">
+					{{ breadcrumbs }}
+				</div>
+			{% endif %}
 
-	{{ pagination }}
+			<header class="archive-header">
+				<div class="archive-header__row">
+					<h1 class="archive-title">{{ the_title|default('Blog') }}</h1>
+
+					{% if rss_url %}
+						<a href="{{ rss_url|esc_url }}" class="archive-rss-link" title="Subscribe via RSS" aria-label="Subscribe via RSS">
+							{{ rss_icon }}
+							<span class="screen-reader-text">RSS Feed</span>
+						</a>
+					{% endif %}
+				</div>
+
+				{% if description %}
+					<div class="archive-description">{{ description }}</div>
+				{% endif %}
+			</header>
+
+			{% if archive_items %}
+				<div class="post-archive-items">
+					{{ archive_items }}
+				</div>
+			{% else %}
+				<p class="no-posts-found">No posts found yet.</p>
+			{% endif %}
+
+			{% if pagination %}
+				<div class="archive-pagination">
+					{{ pagination }}
+				</div>
+			{% endif %}
+		</div>
+	</section>
 
 {% endblock %}

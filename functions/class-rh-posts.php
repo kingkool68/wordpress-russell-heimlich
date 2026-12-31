@@ -114,17 +114,20 @@ class RH_Posts {
 	 * @return string       HTML of rendered archive item
 	 */
 	public static function render_archive_item( $args = array() ) {
-		$defaults         = array(
-			'url'           => '',
-			'title'         => '',
-			'date'          => '',
-			'display_date'  => '',
-			'machine_date'  => '',
-			'comment_count' => '',
-			'comment_label' => '',
+		$defaults             = array(
+			'the_url'        => '',
+			'the_title'      => '',
+			'the_excerpt'    => '',
+			'the_image'      => '',
+			'the_categories' => array(),
+			'date'           => '',
+			'display_date'   => '',
+			'machine_date'   => '',
+			'comment_count'  => 0,
+			'comment_label'  => '',
 		);
-		$context          = wp_parse_args( $args, $defaults );
-		$context['title'] = apply_filters( 'the_title', $context['title'] );
+		$context              = wp_parse_args( $args, $defaults );
+		$context['the_title'] = apply_filters( 'the_title', $context['the_title'] );
 
 		if ( ! empty( $context['date'] ) ) {
 			$dates = RH_Helpers::get_date_values( $context['date'] );
@@ -137,7 +140,7 @@ class RH_Posts {
 		}
 
 		if ( empty( $context['comment_label'] ) && ! empty( $context['comment_count'] ) ) {
-			$comment_count            = RH_Comments::get_comment_count( null, $context['comment_count'] );
+			$comment_count            = RH_Comments::get_comment_count( (int) $context['comment_count'] );
 			$context['comment_label'] = $comment_count->label;
 		}
 
@@ -153,12 +156,41 @@ class RH_Posts {
 	 */
 	public static function render_archive_item_from_post( $post, $args = array() ) {
 		$post = get_post( $post );
-		$args = array(
-			'url'           => get_permalink( $post ),
-			'title'         => get_the_title( $post ),
-			'date'          => $post->post_date,
-			'comment_count' => get_comments_number( $post ),
+		if ( ! $post instanceof WP_Post ) {
+			return '';
+		}
+
+		$categories_raw = get_the_category( $post->ID );
+		$categories     = array();
+		if ( ! empty( $categories_raw ) && ! is_wp_error( $categories_raw ) ) {
+			foreach ( $categories_raw as $category ) {
+				if ( 'uncategorized' === $category->slug ) {
+					continue;
+				}
+				$categories[] = array(
+					'name' => $category->name,
+					'url'  => get_category_link( $category->term_id ),
+				);
+			}
+		}
+
+		$excerpt = '';
+		if ( has_excerpt( $post ) ) {
+			$excerpt = get_the_excerpt( $post );
+		} elseif ( ! empty( $post->post_content ) ) {
+			$excerpt = wp_trim_words( wp_strip_all_tags( strip_shortcodes( $post->post_content ) ), 32 );
+		}
+
+		$defaults = array(
+			'the_url'        => get_permalink( $post ),
+			'the_title'      => get_the_title( $post ),
+			'the_excerpt'    => $excerpt,
+			'the_image'      => has_post_thumbnail( $post ) ? get_the_post_thumbnail( $post, 'medium_large' ) : '',
+			'the_categories' => $categories,
+			'date'           => $post->post_date,
+			'comment_count'  => (int) get_comments_number( $post ),
 		);
+		$args     = wp_parse_args( $args, $defaults );
 		return static::render_archive_item( $args );
 	}
 
@@ -166,7 +198,7 @@ class RH_Posts {
 	 * Render archive items from a WP_Query object
 	 *
 	 * @param  object $the_query A WP_Query object
-	 * @return string            HTML of all archive items
+	 * @return array             HTML of all archive items
 	 * @throws Exception         If $the_query isn't a WP_Query object then bail
 	 */
 	public static function render_archive_items_from_wp_query( $the_query = false ) {
@@ -178,13 +210,74 @@ class RH_Posts {
 			throw new Exception( '$the_query is not a WP_Query object!' );
 		}
 
-		$output = [];
+		$output = array();
 		while ( $the_query->have_posts() ) :
 			$the_query->the_post();
-			$output[] = static::render_archive_item_from_post( $post );
+			$output[] = static::render_archive_item_from_post( get_post() );
 		endwhile;
 		wp_reset_postdata();
 		return $output;
+	}
+
+	/**
+	 * Output the blog / post archive page template
+	 *
+	 * @param array $args Optional overrides for title, description, breadcrumbs, and query.
+	 */
+	public static function out_archive_page( $args = array() ) {
+		global $wp_query;
+
+		$posts_page_id = (int) get_option( 'page_for_posts' );
+		$blog_url      = $posts_page_id > 0 ? get_permalink( $posts_page_id ) : home_url( '/blog/' );
+
+		$default_title       = 'Blog';
+		$default_description = '';
+		$breadcrumb_items    = array(
+			(object) array(
+				'text' => 'Home',
+				'url'  => home_url( '/' ),
+			),
+			(object) array(
+				'text' => 'Blog',
+				'url'  => $blog_url,
+			),
+		);
+
+		if ( is_home() && $posts_page_id > 0 ) {
+			$default_title = get_the_title( $posts_page_id );
+			$posts_page    = get_post( $posts_page_id );
+			if ( $posts_page && has_excerpt( $posts_page ) ) {
+				$default_description = get_the_excerpt( $posts_page );
+			}
+		} elseif ( is_archive() ) {
+			$default_title       = wp_strip_all_tags( get_the_archive_title() );
+			$default_description = get_the_archive_description();
+			$breadcrumb_items[]  = (object) array(
+				'text' => $default_title,
+				'url'  => '',
+			);
+		}
+
+		$defaults = array(
+			'the_query'   => $wp_query,
+			'the_title'   => $default_title,
+			'description' => $default_description,
+			'breadcrumbs' => RH_Breadcrumbs::render( array( 'items' => $breadcrumb_items ) ),
+		);
+		$args     = wp_parse_args( $args, $defaults );
+
+		$items   = static::render_archive_items_from_wp_query( $args['the_query'] );
+		$context = array(
+			'breadcrumbs'   => $args['breadcrumbs'],
+			'the_title'     => $args['the_title'],
+			'description'   => $args['description'],
+			'archive_items' => implode( "\n", $items ),
+			'pagination'    => RH_Pagination::render_from_wp_query( $args['the_query'] ),
+			'rss_url'       => get_bloginfo( 'rss2_url' ),
+			'rss_icon'      => RH_SVG::get_icon( 'rss' ),
+		);
+
+		Sprig::out( 'archive.twig', $context );
 	}
 }
 
