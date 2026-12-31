@@ -38,6 +38,7 @@ Guidance for AI coding agents working in the **Russell Heimlich** WordPress them
 ## Key Conventions
 
 - **Never edit compiled assets:** `assets/css/` and compiled `*.js` / `*.js.map` files are git-ignored and built by Gulp/CI. Edit `*.scss` and `*.src.js` instead.
+- **Git branches:** Use the `rh/` prefix for branches (e.g., `rh/reset-basic-layout-grid-lines`), not `t3/`. If a worktree starts on a `t3/` branch, rename it with `git branch -m rh/<slug>`.
 - **Formatting:** Tabs for indentation (`.editorconfig`), except `*.yml` (2 spaces). LF line endings.
 - **PHP standards:** WordPress Coding Standards (`phpcs.ruleset.xml`), with Yoda conditions explicitly **disabled** (`WordPress.PHP.YodaConditions` excluded) and asset `$ver` omitted (`null`) because `RH_Scripts_And_Styles` automatically appends `filemtime`-based `?ver=` cache busting.
 - **Class pattern:** Feature and block classes use a `RH_` prefix and singleton `get_instance()` bootstrapping `setup_actions()` and `setup_filters()`, instantiated at the bottom of the file.
