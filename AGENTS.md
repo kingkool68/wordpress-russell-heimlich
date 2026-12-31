@@ -55,6 +55,9 @@ Guidance for AI coding agents working in the **Russell Heimlich** WordPress them
 
 Read these on demand when working in the relevant area:
 
+- [`docs/requirements.md`](docs/requirements.md) — Site vision, goals, audience, functional requirements, slash pages, and non-goals for v4.
+- [`docs/site-architecture.md`](docs/site-architecture.md) — Multisite/domain setup, IA, route map, content model (`post`, `quip`, `talk`, `project`, photos), and POSSE/PWA integrations.
+- [`docs/roadmap.md`](docs/roadmap.md) — Phased delivery plan (branding exploration, Phase 1 MVP, Phase 2, Phase 3), decisions log, and open questions.
 - [`docs/blocks.md`](docs/blocks.md) — Creating or modifying ACF blocks, Twig/SCSS co-location, `RH_Blocks` helpers, and block styleguide pages.
 - [`docs/assets-and-build.md`](docs/assets-and-build.md) — Gulp pipeline, SCSS entrypoints/imports, `.src.js` bundling, SVG icons, and cache busting.
 - [`docs/templates-and-styleguide.md`](docs/templates-and-styleguide.md) — Sprig/Twig setup, template hierarchy, custom post types (`talk`), WP-CLI commands, and the `/styleguide/` system.
