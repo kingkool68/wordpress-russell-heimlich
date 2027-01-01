@@ -7,7 +7,7 @@
 	color: $gray-65;
 	font-size: rem(14px);
 
-	&__inner {
+	.inner {
 		max-width: rem(1120px);
 		margin: 0 auto;
 		padding: rem(32px) var(--padding-inline, rem(20px));
@@ -18,7 +18,7 @@
 		gap: rem(16px);
 	}
 
-	&__social {
+	.social {
 		display: flex;
 		flex-wrap: wrap;
 		gap: rem(12px) rem(20px);
@@ -36,7 +36,7 @@
 		}
 	}
 
-	&__copyright {
+	.copyright {
 		margin: 0;
 	}
 }

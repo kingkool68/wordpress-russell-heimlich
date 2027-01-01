@@ -7,19 +7,6 @@
 		margin-bottom: rem(20px);
 	}
 
-	.archive-header {
-		padding-bottom: rem(24px);
-		margin-bottom: rem(8px);
-		border-bottom: rem(1px) solid $gray-15;
-
-		&__row {
-			display: flex;
-			align-items: center;
-			justify-content: space-between;
-			gap: rem(16px);
-		}
-	}
-
 	.archive-title {
 		font-size: rem(36px);
 		font-size: fluid(32px, 44px);
@@ -76,6 +63,19 @@
 	}
 }
 
+.archive-header {
+	padding-bottom: rem(24px);
+	margin-bottom: rem(8px);
+	border-bottom: rem(1px) solid $gray-15;
+
+	.row {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: rem(16px);
+	}
+}
+
 .post-archive-item {
 	padding: rem(28px) 0;
 	border-bottom: rem(1px) solid $gray-15;
@@ -92,7 +92,7 @@
 		}
 	}
 
-	&__media {
+	.media {
 		a {
 			display: block;
 		}
@@ -109,7 +109,7 @@
 		}
 	}
 
-	&__title {
+	.title {
 		font-size: rem(24px);
 		line-height: 1.25;
 		font-weight: 700;
@@ -128,7 +128,7 @@
 		}
 	}
 
-	&__meta {
+	.meta {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
@@ -138,11 +138,11 @@
 		margin-bottom: rem(10px);
 	}
 
-	&__date {
+	.date {
 		font-weight: 500;
 	}
 
-	&__categories {
+	.categories {
 		display: inline-flex;
 		flex-wrap: wrap;
 		gap: rem(6px);
@@ -166,7 +166,7 @@
 		}
 	}
 
-	&__excerpt {
+	.excerpt {
 		font-size: rem(16px);
 		line-height: 1.6;
 		color: $gray-65;

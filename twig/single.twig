@@ -38,7 +38,7 @@
 
 		<div class="content-grid">
 			<footer class="post-footer">
-				<div class="post-footer__meta">
+				<div class="meta">
 					{% if display_datetime %}
 						<p>
 							Published <time datetime="{{ machine_date|esc_attr }}">{{ display_datetime }}</time>
@@ -63,12 +63,12 @@
 			</footer>
 
 			<aside class="author-blurb p-author h-card" aria-label="About the author">
-				<div class="author-blurb__avatar">
+				<div class="avatar">
 					{{ author_avatar }}
 				</div>
-				<div class="author-blurb__body">
-					<p class="author-blurb__name p-name">{{ author_name|default('Russell Heimlich') }}</p>
-					<p class="author-blurb__bio p-note">
+				<div class="body">
+					<p class="name p-name">{{ author_name|default('Russell Heimlich') }}</p>
+					<p class="bio p-note">
 						{% if author_bio %}
 							{{ author_bio }}
 						{% else %}
@@ -80,8 +80,8 @@
 
 			<section class="post-responses" aria-label="Webmentions and Comments">
 				<div class="webmentions-placeholder">
-					<h2 class="webmentions-placeholder__title">Webmentions</h2>
-					<p class="webmentions-placeholder__note">
+					<h2 class="title">Webmentions</h2>
+					<p class="note">
 						Replies, likes, and reposts from Bluesky and Mastodon will appear here once Webmentions backfeed is wired up.
 					</p>
 				</div>

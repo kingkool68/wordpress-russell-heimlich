@@ -4,7 +4,7 @@
 	border-bottom: rem(1px) solid $gray-15;
 	background-color: $gray-03;
 
-	&__inner {
+	.inner {
 		max-width: rem(1120px);
 		margin: 0 auto;
 		padding: rem(16px) var(--padding-inline, rem(20px));
@@ -14,20 +14,20 @@
 		gap: rem(16px);
 	}
 
-	&__brand {
+	.brand {
 		font-weight: 700;
 		font-size: rem(18px);
 		text-decoration: none;
 		color: $gray-90;
 	}
 
-	&__nav {
+	.nav {
 		display: flex;
 		align-items: center;
 		gap: rem(16px);
 	}
 
-	&__link {
+	.link {
 		font-size: rem(15px);
 		color: $gray-65;
 		text-decoration: none;

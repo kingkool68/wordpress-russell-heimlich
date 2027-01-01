@@ -1,7 +1,7 @@
 <footer class="site-footer" id="footer">
-	<div class="site-footer__inner">
+	<div class="inner">
 		{% if social_links %}
-			<ul class="site-footer__social" aria-label="Social links">
+			<ul class="social" aria-label="Social links">
 				{% for link in social_links %}
 					<li>
 						<a href="{{ link.url|esc_url }}" rel="me">{{ link.label }}</a>
@@ -10,7 +10,7 @@
 			</ul>
 		{% endif %}
 
-		<p class="site-footer__copyright">&copy; {{ year }} {{ site_title|default('Russell Heimlich') }}</p>
+		<p class="copyright">&copy; {{ year }} {{ site_title|default('Russell Heimlich') }}</p>
 	</div>
 </footer>
 

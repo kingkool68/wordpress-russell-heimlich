@@ -1,6 +1,6 @@
 <article class="post-archive-item{% if the_image %} has-thumbnail{% endif %} h-entry">
 	{% if the_image %}
-		<div class="post-archive-item__media">
+		<div class="media">
 			{% if the_url %}
 				<a href="{{ the_url|esc_url }}" tabindex="-1" aria-hidden="true">
 					{{ the_image }}
@@ -11,9 +11,9 @@
 		</div>
 	{% endif %}
 
-	<div class="post-archive-item__content">
+	<div class="content">
 		{% if the_title %}
-			<h2 class="post-archive-item__title p-name">
+			<h2 class="title p-name">
 				{% if the_url %}
 					<a href="{{ the_url|esc_url }}" class="u-url">{{ the_title }}</a>
 				{% else %}
@@ -23,17 +23,17 @@
 		{% endif %}
 
 		{% if display_date or the_categories %}
-			<div class="post-archive-item__meta">
+			<div class="meta">
 				{% if display_date %}
-					<time class="post-archive-item__date dt-published" datetime="{{ machine_date|esc_attr }}">{{ display_date }}</time>
+					<time class="date dt-published" datetime="{{ machine_date|esc_attr }}">{{ display_date }}</time>
 				{% endif %}
 
 				{% if display_date and the_categories %}
-					<span class="post-archive-item__sep" aria-hidden="true">&middot;</span>
+					<span class="sep" aria-hidden="true">&middot;</span>
 				{% endif %}
 
 				{% if the_categories %}
-					<ul class="post-archive-item__categories" aria-label="Categories">
+					<ul class="categories" aria-label="Categories">
 						{% for item in the_categories %}
 							<li><a href="{{ item.url|esc_url }}" class="p-category">{{ item.name }}</a></li>
 						{% endfor %}
@@ -43,7 +43,7 @@
 		{% endif %}
 
 		{% if the_excerpt %}
-			<p class="post-archive-item__excerpt p-summary">{{ the_excerpt }}</p>
+			<p class="excerpt p-summary">{{ the_excerpt }}</p>
 		{% endif %}
 	</div>
 </article>
