@@ -1,8 +1,6 @@
 @use "base/_imports.scss" as *;
 
 .the-page {
-	padding: rem(32px) 0 rem(48px);
-
 	.the-title {
 		@include h1();
 
