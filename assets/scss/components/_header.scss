@@ -1,1 +1,41 @@
 @use "base/_imports.scss" as *;
+
+.site-header {
+	border-bottom: rem(1px) solid $gray-15;
+	background-color: $gray-03;
+
+	.inner {
+		max-width: rem(1120px);
+		margin: 0 auto;
+		padding: rem(16px) var(--padding-inline, rem(20px));
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: rem(16px);
+	}
+
+	.brand {
+		font-weight: 700;
+		font-size: rem(18px);
+		text-decoration: none;
+		color: $gray-90;
+	}
+
+	.nav {
+		display: flex;
+		align-items: center;
+		gap: rem(16px);
+	}
+
+	.link {
+		font-size: rem(15px);
+		color: $gray-65;
+		text-decoration: none;
+
+		&:hover,
+		&:focus {
+			color: $gray-90;
+			text-decoration: underline;
+		}
+	}
+}

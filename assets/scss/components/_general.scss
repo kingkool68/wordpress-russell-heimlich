@@ -5,18 +5,30 @@ html {
 	overflow-y: scroll;
 	scroll-behavior: smooth;
 }
+
 body {
 	font-family: $text-font;
-	background-color: $gray-15;
-	color: $gray-65;
+	background-color: $white;
+	color: $gray-90;
+	line-height: 1.6;
+	min-height: 100vh;
+	display: flex;
+	flex-direction: column;
+}
+
+.site-main {
+	flex: 1 0 auto;
 }
 
 a {
-	color: $link-blue;
+	color: $gray-90;
+	text-decoration: underline;
+	text-underline-offset: 0.15em;
+	text-decoration-color: $gray-30;
 
 	&:hover,
-	&focus {
-		text-decoration: underline;
+	&:focus {
+		text-decoration-color: $gray-90;
 	}
 }
 
@@ -24,22 +36,15 @@ a {
 kbd {
 	border-radius: rem(4px);
 	border: rem(1px) solid $gray-65;
-
-	// A sharp shadow (with no blur) really gives
-	// the old school keyboard look
 	box-shadow: 0 rem(2px) 0 rem(1px) $gray-65;
 	cursor: default;
 	font-family: $system;
 	font-size: 75%;
 	line-height: 1;
-	min-width: rem(12px); // Make narrow numbers and letters look less odd
+	min-width: rem(12px);
 	display: inline-block;
 	text-align: center;
 	padding: rem(2px) rem(5px);
-
-	// These two lines pull the whole element up now that they’re
-	// bottom-heavy due to the `box-shadow`. This looks better
-	// against the cap height of regular paragraph text.
 	position: relative;
 	top: rem(-1px);
 

@@ -29,7 +29,15 @@ class RH_Blocks {
 	 * Hook into WordPress via actions
 	 */
 	public function setup_actions() {
+		add_action( 'after_setup_theme', array( $this, 'action_after_setup_theme' ) );
 		add_action( 'init', array( $this, 'action_init' ), 101 ); // After \Syntax_Highlighting_Code_Block\init() runs
+	}
+
+	/**
+	 * Register block editor theme supports
+	 */
+	public function action_after_setup_theme() {
+		add_theme_support( 'align-wide' );
 	}
 
 	/**

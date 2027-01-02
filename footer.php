@@ -1,64 +1,41 @@
 <?php
-function get_footer_social_media_item( $url = '', $icon_name = '', $title_attr = '' ) {
-	$context = array(
-		'url'        => $url,
-		'icon_name'  => $icon_name,
-		'icon'       => RH_SVG::get_icon( $icon_name ),
-		'title_attr' => $title_attr,
-	);
-	return Sprig::render( 'footer-social-media-item.twig', $context );
-}
-$social_media_items = array(
-	get_footer_social_media_item(
-		'https://twitter.com/kingkool68',
-		'twitter',
-		'Follow @kingkool68 on Twitter'
+/**
+ * Site footer template controller
+ *
+ * @package RH
+ */
+
+$social_links = array(
+	array(
+		'url'   => 'https://bsky.app/profile/kingkool68.com',
+		'label' => 'Bluesky',
 	),
-	get_footer_social_media_item(
-		'https://www.facebook.com/russellh',
-		'facebook',
-		'Friend Russell on Facebook'
+	array(
+		'url'   => 'https://mastodon.social/@kingkool68',
+		'label' => 'Mastodon',
 	),
-	get_footer_social_media_item(
-		'https://www.linkedin.com/in/kingkool68/',
-		'linkedin',
-		'Connect on LinkedIn'
+	array(
+		'url'   => 'https://github.com/kingkool68',
+		'label' => 'GitHub',
 	),
-	get_footer_social_media_item(
-		'https://github.com/kingkool68',
-		'github',
-		'Browse my code on GitHub'
+	array(
+		'url'   => 'https://www.linkedin.com/in/kingkool68/',
+		'label' => 'LinkedIn',
 	),
-	get_footer_social_media_item(
-		'https://www.instagram.com/kingkool68/',
-		'instagram',
-		'Follow @kingkool68 on Instagram'
+	array(
+		'url'   => 'https://www.instagram.com/kingkool68/',
+		'label' => 'Instagram',
 	),
-	get_footer_social_media_item(
-		'https://www.youtube.com/user/kingkool68',
-		'youtube',
-		'kingkool68 on YouTube'
-	),
-	get_footer_social_media_item(
-		'https://www.last.fm/user/kingkool68',
-		'lastfm',
-		'Last.FM profile'
-	),
-	get_footer_social_media_item(
-		'https://profiles.wordpress.org/kingkool68',
-		'wordpress',
-		'WordPress.org Profile'
-	),
-	get_footer_social_media_item(
-		'http://stackoverflow.com/users/1119655',
-		'stackoverflow',
-		'Stack Overflow profile'
+	array(
+		'url'   => 'https://profiles.wordpress.org/kingkool68',
+		'label' => 'WordPress.org',
 	),
 );
 
 $context = array(
-	'site_url'           => get_site_url(),
-	'social_media_items' => implode( ' ', $social_media_items ),
-	'year'               => date( 'Y' ),
+	'site_url'     => home_url( '/' ),
+	'site_title'   => get_bloginfo( 'name' ),
+	'social_links' => $social_links,
+	'year'         => wp_date( 'Y' ),
 );
 Sprig::out( 'footer.twig', $context );
