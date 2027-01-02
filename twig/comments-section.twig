@@ -1,9 +1,5 @@
-<section class="comments">
-	<h1 class="comment-count-title">{{ comments_count }} {{ comment_label }}</h1>
-
-	<div class="comment-form-wrapper">
-		{{ comment_form }}
-	</div>
+<section class="comments" id="comments">
+	<h2 class="comment-count-title">{{ comments_count }} {{ comment_label }}</h2>
 
 	{% if comments_list %}
 		<ol class="comments-list">
@@ -11,4 +7,7 @@
 		</ol>
 	{% endif %}
 
+	<div class="comment-form-wrapper">
+		{{ comment_form }}
+	</div>
 </section>

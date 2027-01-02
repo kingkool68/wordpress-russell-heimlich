@@ -2,77 +2,92 @@
 
 .pagination {
 	display: flex;
-	flex-direction: row;
 	flex-wrap: wrap;
 	align-items: center;
-	justify-content: flex-end;
+	justify-content: space-between;
+	gap: rem(12px);
 	width: 100%;
 
 	.next-link,
 	.previous-link {
 		font-size: rem(14px);
-		color: $logo-red;
-		padding: rem(32px) rem(16px);
-
-		display: flex;
+		color: $gray-70;
+		padding: rem(8px) rem(12px);
+		border: rem(1px) solid $gray-20;
+		border-radius: rem(4px);
+		background-color: $gray-03;
+		text-decoration: none;
+		display: inline-flex;
 		align-items: center;
-	}
+		gap: rem(6px);
 
-	.next-link {
-		order: 3;
-
-		.icon {
-			margin-left: rem(4px);
+		&:hover,
+		&:focus {
+			background-color: $gray-10;
+			color: $gray-90;
 		}
 	}
 
 	.previous-link {
 		order: 1;
 
-		.icon {
-			margin-right: rem(4px);
-		}
-
 		.icon-right-arrow {
-			// Flip the right arrow horizontally so it's displaying leftward
 			transform: scaleX(-1);
-		}
-	}
-
-	.disabled {
-		visibility: hidden; // Keeps the layout evenly divided into 3rds at larger screens
-
-		@media (max-width: em(920px)) {
-			display: none;
 		}
 	}
 
 	.link-items {
 		order: 2;
 		display: flex;
-		flex-direction: row;
+		flex-wrap: wrap;
 		justify-content: center;
 		align-items: center;
+		gap: rem(4px);
+		list-style: none;
+	}
+
+	.next-link {
+		order: 3;
+	}
+
+	.disabled {
+		visibility: hidden;
+
+		@media (max-width: em(640px)) {
+			display: none;
+		}
 	}
 
 	.link-item {
-		display: block;
-		padding: rem(32px) rem(16px);
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-width: rem(34px);
+		height: rem(34px);
+		padding: 0 rem(8px);
 		font-size: rem(14px);
-		color: $logo-red;
-		height: 0;
-		text-align: center;
-		line-height: 0;
-	}
-
-	.current {
-		color: $black;
-		font-weight: 700;
-		cursor: default;
-		text-align: center;
+		color: $gray-70;
+		text-decoration: none;
+		border: rem(1px) solid transparent;
+		border-radius: rem(4px);
 
 		&:hover,
 		&:focus {
+			background-color: $gray-05;
+			color: $gray-90;
+		}
+	}
+
+	.current {
+		color: $gray-90;
+		font-weight: 700;
+		border-color: $gray-20;
+		background-color: $gray-03;
+		cursor: default;
+
+		&:hover,
+		&:focus {
+			background-color: $gray-03;
 			text-decoration: none;
 		}
 	}

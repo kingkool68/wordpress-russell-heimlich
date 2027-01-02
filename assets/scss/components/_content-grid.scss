@@ -1,0 +1,61 @@
+@use "base/_imports.scss" as *;
+
+:root {
+	--padding-inline: 1.25rem;
+	--content-max-width: 68ch;
+	--breakout-max-width: 96ch;
+	--breakout-size: calc(
+		(var(--breakout-max-width) - var(--content-max-width)) / 2
+	);
+}
+
+// Named CSS Grid Lines layout (full-width / breakout / content)
+// Inspired by Kevin Powell: https://www.youtube.com/watch?v=c13gpBrnGEw
+.content-grid {
+	display: grid;
+	grid-template-columns:
+		[full-width-start] minmax(var(--padding-inline), 1fr)
+		[breakout-start] minmax(0, var(--breakout-size))
+		[content-start] min(
+			100% - (var(--padding-inline) * 2),
+			var(--content-max-width)
+		)
+		[content-end] minmax(0, var(--breakout-size))
+		[breakout-end] minmax(var(--padding-inline), 1fr)
+		[full-width-end];
+
+	> :not(.breakout, .alignwide, .full-width, .alignfull) {
+		grid-column: content;
+	}
+
+	> .breakout,
+	> .alignwide {
+		grid-column: breakout;
+	}
+
+	> .full-width,
+	> .alignfull {
+		grid-column: full-width;
+	}
+
+	// Preserve inner alignment when full-width blocks wrap nested children
+	> .full-width.content-grid,
+	> .alignfull.wp-block-group {
+		display: grid;
+		grid-template-columns: inherit;
+
+		> :not(.breakout, .alignwide, .full-width, .alignfull) {
+			grid-column: content;
+		}
+
+		> .breakout,
+		> .alignwide {
+			grid-column: breakout;
+		}
+
+		> .full-width,
+		> .alignfull {
+			grid-column: full-width;
+		}
+	}
+}

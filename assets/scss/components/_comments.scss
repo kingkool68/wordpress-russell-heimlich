@@ -1,55 +1,64 @@
 @use "base/_imports.scss" as *;
 
 .comments {
-	padding-top: em(32px);
-	display: flex;
-	flex-wrap: wrap;
-	align-items: flex-start;
-	justify-content: space-between;
+	padding-top: rem(8px);
 
 	.comment-count-title {
-		font-size: em(28px);
-		margin: em(8px, 28px) 0;
-		padding-left: em(32px, 28px);
-
-		flex: 1 100%;
-	}
-
-	.comment-form-wrapper {
-		flex: 1 40%;
-		position: sticky;
-		top: 0;
-		padding: 0 em(32px);
-
-		.admin-bar & {
-			top: em(32px);
-		}
+		font-size: rem(20px);
+		font-weight: 700;
+		color: $gray-90;
+		margin-bottom: rem(20px);
 	}
 
 	.comments-list {
-		flex: 1 60%;
-	}
-
-	.comment-meta {
-		padding: 0 0 em(16px);
+		list-style: none;
+		margin-bottom: rem(32px);
 	}
 
 	.comment-article {
-		// background-color: #efefef;
-		border-radius: em(8px);
-		padding: em(16px);
-		margin-bottom: em(16px);
-		max-width: em(520px);
+		border: rem(1px) solid $gray-15;
+		border-radius: rem(4px);
+		padding: rem(16px);
+		margin-bottom: rem(16px);
+		background-color: $white;
 	}
 
-	.bypostauthor .comment-article {
-		background-color: #f8f6de;
+	.bypostauthor > .comment-article {
+		background-color: $gray-03;
+		border-color: $gray-20;
 	}
 
-	.comment {
+	.comment-meta {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: rem(8px);
+		margin-bottom: rem(10px);
+		font-size: rem(14px);
+		color: $gray-65;
+	}
+
+	.comment-author {
+		font-weight: 700;
+		color: $gray-90;
+	}
+
+	.comment-permalink {
+		color: $gray-40;
+		text-decoration: none;
+
+		&:hover,
+		&:focus {
+			color: $gray-90;
+		}
+	}
+
+	.comment-text {
+		font-size: rem(15px);
+		line-height: 1.6;
+
 		p {
-			margin-bottom: em(16px);
-			line-height: 1.6;
+			margin-bottom: rem(12px);
 
 			&:last-child {
 				margin-bottom: 0;
@@ -57,19 +66,15 @@
 		}
 	}
 
-	.comment-author {
-		font-size: em(18px);
-		display: block;
-		font-weight: 700;
-		margin-bottom: em(8px, 18px);
-	}
-
-	.comment-text {
-		padding-left: em(14px);
+	.reply {
+		margin-top: rem(8px);
+		font-size: rem(13px);
 	}
 
 	.children {
-		padding-left: em(48px);
+		list-style: none;
+		padding-left: rem(24px);
+		margin-top: rem(12px);
 	}
 }
 
@@ -78,63 +83,56 @@
 	display: none;
 }
 
+.comment-form-wrapper {
+	padding: rem(20px);
+	border: rem(1px) solid $gray-15;
+	border-radius: rem(4px);
+	background-color: $gray-03;
+}
+
 .comment-form {
-	display: flex;
-	flex-wrap: wrap;
+	display: grid;
+	gap: rem(12px);
 
 	label {
-		font-size: em(14px);
+		font-size: rem(14px);
+		font-weight: 500;
 		display: block;
-		padding-bottom: em(4px, 14px);
-		cursor: pointer;
+		margin-bottom: rem(4px);
+		color: $gray-90;
 	}
 
-	input {
-		font-size: em(12px);
-		padding: em(8px, 12px);
+	input[type="text"],
+	input[type="email"],
+	input[type="url"],
+	textarea {
+		font-size: rem(15px);
+		padding: rem(8px) rem(10px);
 		width: 100%;
+		border: rem(1px) solid $gray-20;
+		border-radius: rem(4px);
+		background-color: $white;
+		color: $gray-90;
 	}
 
 	textarea {
-		font-size: em(16px);
-		padding: em(8px, 16px);
-		width: 100%;
-	}
-
-	.comment-form-comment,
-	.comment-form-author,
-	.comment-form-email,
-	.comment-form-url {
-		padding: em(8px) 0;
-	}
-
-	.comment-form-comment,
-	.comment-form-url {
-		flex: 1 100%;
-	}
-
-	.comment-form-author,
-	.comment-form-email {
-		flex: 1 calc(50% - 4px);
-	}
-
-	.comment-form-author {
-		margin-right: em(4px);
-	}
-
-	.comment-form-email {
-		margin-left: em(4px);
-	}
-
-	.form-submit {
-		margin: 0 auto;
+		min-height: rem(120px);
+		resize: vertical;
 	}
 
 	.submit {
-		font-size: em(18px);
-		appearance: button;
-		text-align: center;
+		font-size: rem(14px);
+		font-weight: 600;
 		cursor: pointer;
-		padding: em(8px, 18px) em(32px, 18px);
+		padding: rem(10px) rem(20px);
+		border: rem(1px) solid $gray-90;
+		border-radius: rem(4px);
+		background-color: $gray-90;
+		color: $white;
+
+		&:hover,
+		&:focus {
+			background-color: $gray-70;
+		}
 	}
 }
